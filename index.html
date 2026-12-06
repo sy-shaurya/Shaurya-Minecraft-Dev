@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10120f">
+<title>SHAURYA — Minecraft Developer</title>
+<meta name="description" content="Shaurya — Developer and Technology Enthusiast.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#10120f;
+ --surface:#171a16;
+ --surface2:#1d211b;
+ --border:#292e27;
+ --text:#e8eae3;
+ --muted:#92998d;
+ --green:#b5e48c;
+ --green2:#d0f4ae;
+ --mono:'DM Mono',monospace;
+ --sans:'DM Sans',sans-serif;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+body {
+ background:var(--bg);color:var(--text);
+ font-family:var(--sans);line-height:1.65;overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.container {width:min(1080px,90%);margin:auto}
+.mono {font-family:var(--mono)}
+.green {color:var(--green)}
+.muted {color:var(--muted)}
+.eyebrow {
+ color:var(--green);font:12px var(--mono);
+ text-transform:uppercase;letter-spacing:2px;
+}
+section {padding:105px 0;border-bottom:1px solid var(--border)}
+.section-heading {margin-bottom:38px}
+.section-heading h2 {
+ font-size:clamp(30px,5vw,45px);
+ letter-spacing:-1.8px;line-height:1.15;margin:10px 0;
+}
+.section-heading p {color:var(--muted);max-width:580px}
+nav {
+ position:sticky;top:0;z-index:100;
+ background:rgba(16,18,15,.91);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+.nav-inner {
+ min-height:72px;display:flex;
+ align-items:center;justify-content:space-between;gap:20px;
+}
+.logo {font-weight:800;font-size:20px;letter-spacing:2px}
+.logo span {color:var(--green)}
+.nav-links {display:flex;gap:23px;align-items:center}
+.nav-links a {font-size:12px;color:var(--muted);transition:.2s}
+.nav-links a:hover {color:var(--green)}
+.nav-contact {
+ border:1px solid var(--green)!important;
+ color:var(--green)!important;padding:9px 15px;border-radius:5px;
+}
+.menu-btn {
+ display:none;background:none;color:var(--text);
+ border:1px solid var(--border);padding:8px 12px;
+}
+.hero {padding:130px 0 85px;min-height:610px}
+.availability {
+ display:inline-flex;align-items:center;gap:10px;
+ border:1px solid var(--border);padding:8px 13px;
+ border-radius:30px;font:11px var(--mono);
+ color:var(--muted);margin-bottom:30px;
+}
+.dot {
+ width:7px;height:7px;border-radius:50%;
+ background:var(--green);box-shadow:0 0 12px var(--green);
+}
+.hero h1 {
+ max-width:850px;font-size:clamp(42px,8vw,78px);
+ line-height:1.05;letter-spacing:-4px;font-weight:700;
+}
+.hero h1 span {color:var(--green)}
+.hero-desc {
+ max-width:620px;color:var(--muted);
+ margin:25px 0 32px;font-size:16px;
+}
+.actions {display:flex;gap:12px;flex-wrap:wrap}
+.btn {
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:12px 19px;border-radius:5px;
+ font-size:13px;font-weight:600;transition:.25s;
+}
+.btn-primary {background:var(--green);color:#10150d}
+.btn-primary:hover {background:var(--green2);transform:translateY(-3px)}
+.btn-secondary {border:1px solid var(--border);color:var(--text)}
+.btn-secondary:hover {border-color:var(--green);color:var(--green)}
+.stats {
+ display:grid;grid-template-columns:repeat(4,1fr);
+ border:1px solid var(--border);border-radius:8px;
+ overflow:hidden;margin-top:65px;
+}
+.stat {padding:24px;border-right:1px solid var(--border)}
+.stat:last-child {border:0}
+.stat strong {font-size:29px;display:block;letter-spacing:-1px}
+.stat small {font:11px var(--mono);color:var(--muted)}
+.about-grid {display:grid;grid-template-columns:1.1fr .9fr;gap:50px}
+.about-copy p {color:var(--muted);margin:15px 0}
+.quote {
+ margin-top:23px;padding:20px;border-left:2px solid var(--green);
+ background:var(--surface);color:#c5cbbd;
+}
+.console {
+ background:#0b0e0b;border:1px solid var(--border);
+ border-radius:9px;overflow:hidden;font:12px var(--mono);
+}
+.console-head {
+ padding:13px 16px;border-bottom:1px solid var(--border);
+ display:flex;justify-content:space-between;color:var(--muted);
+}
+.console-body {padding:23px;min-height:220px}
+.console-line {margin:10px 0;color:var(--green)}
+.console-line span {color:var(--muted)}
+.cursor {
+ display:inline-block;width:7px;height:13px;
+ background:var(--green);vertical-align:middle;
+ animation:blink 1s infinite;
+}
+@keyframes blink {50%{opacity:0}}
+.info-grid {
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:13px;margin-top:18px;
+}
+.info {
+ padding:15px;background:var(--surface);
+ border:1px solid var(--border);border-radius:6px;
+}
+.info small {display:block;color:var(--muted);font:10px var(--mono)}
+.info strong {font-size:13px}
+.skills-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.skill-card {
+ padding:24px;background:var(--surface);
+ border:1px solid var(--border);border-radius:7px;transition:.3s;
+}
+.skill-card:hover {border-color:var(--green);transform:translateY(-5px)}
+.skill-icon {font-size:22px;margin-bottom:13px}
+.skill-card h3 {font-size:16px;margin-bottom:8px}
+.skill-card p {font-size:13px;color:var(--muted)}
+.stack {margin-top:45px}
+.stack h3 {font-size:17px;margin-bottom:18px}
+.stack-groups {display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stack-box {padding:17px;border:1px solid var(--border);border-radius:6px}
+.stack-box h4 {font-size:12px;margin-bottom:12px;color:var(--green)}
+.tags {display:flex;flex-wrap:wrap;gap:7px}
+.tag {
+ padding:5px 9px;border:1px solid var(--border);
+ border-radius:4px;color:var(--muted);font:10px var(--mono);
+}
+.timeline {position:relative}
+.timeline:before {
+ content:"";position:absolute;left:8px;top:5px;bottom:5px;
+ width:1px;background:var(--border);
+}
+.exp {position:relative;padding:0 0 35px 37px}
+.exp:before {
+ content:"";position:absolute;left:3px;top:9px;
+ width:11px;height:11px;border-radius:50%;
+ background:var(--green);box-shadow:0 0 12px #b5e48c55;
+}
+.exp-card {
+ border:1px solid var(--border);
+ background:var(--surface);padding:22px;border-radius:7px;
+}
+.exp-top {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.exp h3 {font-size:17px}
+.exp-type {font:10px var(--mono);color:var(--green)}
+.exp p {font-size:13px;color:var(--muted);margin:10px 0}
+.exp ul {padding-left:17px;color:var(--muted);font-size:12px}
+.exp .tags {margin-top:15px}
+.more-exp {
+ padding:23px;background:var(--surface);
+ border:1px dashed var(--border);border-radius:7px;margin-left:37px;
+}
+.project-filters {display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+.filter {
+ background:transparent;border:1px solid var(--border);
+ padding:8px 15px;border-radius:4px;color:var(--muted);font-size:12px;
+}
+.filter.active,.filter:hover {
+ border-color:var(--green);color:var(--green);background:#b5e48c0b;
+}
+.projects-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.project {
+ border:1px solid var(--border);border-radius:8px;
+ background:var(--surface);padding:25px;transition:.3s;
+}
+.project:hover {border-color:var(--green);transform:translateY(-4px)}
+.project-top {display:flex;justify-content:space-between;color:var(--green);font:11px var(--mono)}
+.project h3 {font-size:21px;margin:17px 0 9px}
+.project p {font-size:13px;color:var(--muted);min-height:65px}
+.project .tags {margin:18px 0}
+.project a {font-size:12px;color:var(--green)}
+.empty {display:none;color:var(--muted);padding:30px}
+.github-box {
+ padding:40px;border:1px solid var(--border);
+ background:var(--surface);border-radius:8px;
+ display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.github-box h3 {font-size:23px}
+.github-box p {font-size:13px;color:var(--muted);margin-top:8px}
+.reviews-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.review {
+ border:1px solid var(--border);background:var(--surface);
+ border-radius:7px;padding:23px;
+}
+.review p {font-size:13px;color:var(--muted)}
+.review strong {display:block;margin-top:20px;font-size:13px}
+.review small {color:var(--green);font:10px var(--mono)}
+.contact-grid {display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.contact-info p {color:var(--muted);font-size:14px;margin:17px 0}
+.contact-link {
+ display:block;padding:15px 0;border-bottom:1px solid var(--border);
+ font-size:13px;
+}
+.contact-link span {color:var(--green);margin-right:10px}
+.form-box {display:grid;gap:14px}
+.field label {display:block;font:11px var(--mono);color:var(--muted);margin-bottom:7px}
+.field input,.field textarea {
+ width:100%;background:var(--surface);
+ border:1px solid var(--border);border-radius:5px;
+ color:var(--text);padding:13px;outline:none;
+}
+.field input:focus,.field textarea:focus {border-color:var(--green)}
+.field textarea {resize:vertical;min-height:130px}
+footer {padding:35px 0}
+.footer-inner {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p {font-size:11px;color:var(--muted)}
+.footer-links {display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a {font-size:11px;color:var(--muted)}
+.footer-links a:hover {color:var(--green)}
+.reveal {opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible {opacity:1;transform:translateY(0)}
+
+@media(max-width:800px) {
+ .nav-links {
+  display:none;position:absolute;top:72px;left:0;width:100%;
+  background:var(--bg);padding:25px;
+  border-bottom:1px solid var(--border);
+  flex-direction:column;align-items:stretch;
+ }
+ .nav-links.open {display:flex}
+ .menu-btn {display:block}
+ .about-grid,.contact-grid {grid-template-columns:1fr}
+ .skills-grid {grid-template-columns:repeat(2,1fr)}
+ .stack-groups {grid-template-columns:repeat(2,1fr)}
+ .reviews-grid {grid-template-columns:1fr}
+}
+@media(max-width:520px) {
+ section {padding:75px 0}
+ .hero {padding:95px 0 65px}
+ .hero h1 {letter-spacing:-2px}
+ .stats {grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2) {border-right:0}
+ .stat:nth-child(-n+2) {border-bottom:1px solid var(--border)}
+ .skills-grid,.projects-grid {grid-template-columns:1fr}
+ .stack-groups {grid-template-columns:1fr 1fr}
+ .github-box {flex-direction:column;align-items:flex-start;padding:25px}
+ .info-grid {grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="container nav-inner">
+  <a href="#" class="logo">SHAURYA<span>®</span></a>
+  <div class="nav-links" id="navLinks">
+   <a href="#about">About</a>
+   <a href="#skills">Skills</a>
+   <a href="#projects">Projects</a>
+   <a href="#experience">Experience</a>
+   <a href="#github">GitHub</a>
+   <a href="#reviews">Reviews</a>
+   <a href="#contact">Contact</a>
+   <a href="#contact" class="nav-contact">Get in touch ↗</a>
+  </div>
+  <button class="menu-btn" id="menuBtn">☰</button>
+ </div>
+</nav>
+
+<main>
+<header class="container hero">
+ <div class="availability">
+  <span class="dot"></span>
+  AVAILABLE FOR NEW PROJECTS
+ </div>
+ <div class="eyebrow">HELLO, I'M SHAURYA</div>
+ <h1>Minecraft Server Manager <span>& Developer</span></h1>
+ <p class="hero-desc">
+  I love building digital experiences, developing projects,
+  exploring technology and creating Minecraft server experiences.
+  I turn ideas into working digital products.
+ </p>
+ <div class="actions">
+  <a class="btn btn-primary" href="#projects">See my work ↗</a>
+  <a class="btn btn-secondary" href="#contact">Get in touch</a>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong class="counter" data-target="3">0</strong><small>YEARS LEARNING</small></div>
+  <div class="stat"><strong class="counter" data-target="10">0</strong><small>PROJECTS</small></div>
+  <div class="stat"><strong class="counter" data-target="5">0</strong><small>TECHNOLOGIES</small></div>
+  <div class="stat"><strong>24/7</strong><small>BUILDING IDEAS</small></div>
+ </div>
+</header>
+
+<section id="about">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">01 / ABOUT ME</div>
+   <h2>The work behind <span class="green">every idea.</span></h2>
+  </div>
+  <div class="about-grid">
+   <div class="about-copy reveal">
+    <p>I'm Shaurya, a creative developer and technology enthusiast who enjoys building websites, experimenting with code and exploring digital development.</p>
+    <p>From interactive portfolios to browser games and AI experiments, I enjoy taking an idea and transforming it into something people can actually use.</p>
+    <p>I also enjoy Minecraft server management, learning new technologies and experimenting with different approaches to development.</p>
+    <div class="quote">"Build something meaningful. Keep experimenting. Never stop improving."</div>
+   </div>
+   <div class="reveal">
+    <div class="console">
+     <div class="console-head"><span>shaurya@developer:~</span><span>● ● ●</span></div>
+     <div class="console-body">
+      <div class="console-line"><span>$</span> initializing portfolio...</div>
+      <div class="console-line">[ OK ] Developer profile loaded</div>
+      <div class="console-line">[ OK ] Projects connected</div>
+      <div class="console-line">[ OK ] Creativity online</div>
+      <div class="console-line">[ OK ] Ready to build</div>
+      <br><span class="muted">shaurya@developer:~ $</span>
+      <span class="cursor"></span>
+     </div>
+    </div>
+    <div class="info-grid">
+     <div class="info"><small>FOCUS</small><strong>Creative Development</strong></div>
+     <div class="info"><small>INTERESTS</small><strong>AI & Technology</strong></div>
+     <div class="info"><small>PLATFORM</small><strong>GitHub</strong></div>
+     <div class="info"><small>LOCATION</small><strong>India</strong></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">02 / SKILLS</div>
+   <h2>What I bring <span class="green">to the table.</span></h2>
+   <p>Technologies and areas I'm exploring and developing my skills in.</p>
+  </div>
+  <div class="skills-grid">
+   <article class="skill-card reveal"><div class="skill-icon">⌘</div><h3>Web Development</h3><p>Creating responsive and interactive websites using modern web technologies.</p></article>
+   <article class="skill-card reveal"><div class="skill-icon">⚙</div><h3>JavaScript Development</h3><p>Building interactive applications, features and browser-based experiences.</p></article>
+   <article class="skill-card reveal"><div class="skill-icon">◈</div><h3>UI & UX Design</h3><p>Exploring layouts, visual systems, animations and user experiences.</p></article>
+   <article class="skill-card reveal"><div class="skill-icon">▣</div><h3>Minecraft Servers</h3><p>Exploring server configuration, management and community systems.</p></article>
+   <article class="skill-card reveal"><div class="skill-icon">✳</div><h3>AI Experiments</h3><p>Working on AI projects and learning how to connect intelligent services.</p></article>
+   <article class="skill-card reveal"><div class="skill-icon">⌁</div><h3>Creative Technology</h3><p>Combining creativity and code to experiment with new digital ideas.</p></article>
+  </div>
+  <div class="stack reveal">
+   <h3>Tech Stack</h3>
+   <div class="stack-groups">
+    <div class="stack-box"><h4>WEB DEVELOPMENT</h4><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
+    <div class="stack-box"><h4>DEVELOPMENT</h4><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">Git</span></div></div>
+    <div class="stack-box"><h4>PLATFORMS</h4><div class="tags"><span class="tag">GitHub</span><span class="tag">Firebase</span><span class="tag">Cloudflare</span></div></div>
+    <div class="stack-box"><h4>CREATIVE</h4><div class="tags"><span class="tag">UI Design</span><span class="tag">Animation</span><span class="tag">3D</span></div></div>
+   </div>
+  </div>
+ </div>
+  </section>
+  
+<section id="experience">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">03 / EXPERIENCE</div>
+   <h2>Where I've <span class="green">worked.</span></h2>
+   <p>A timeline of my development journey and projects.</p>
+  </div>
+  <div class="timeline">
+
+   <article class="exp reveal">
+    <div class="exp-card">
+     <div class="exp-top"><h3>Developer · SHAURYA AI</h3><span class="exp-type">AI DEVELOPMENT</span></div>
+     <p>Building a personal AI assistant with Firebase and AI integration.</p>
+     <ul><li>Frontend development</li><li>Firebase integration</li><li>Chat interface development</li></ul>
+     <div class="tags"><span class="tag">JavaScript</span><span class="tag">Firebase</span><span class="tag">AI</span></div>
+    </div>
+   </article>
+
+   <article class="exp reveal">
+    <div class="exp-card">
+     <div class="exp-top"><h3>Developer · Personal Portfolio</h3><span class="exp-type">WEB DEVELOPMENT</span></div>
+     <p>Creating a personal online presence to showcase my development work.</p>
+     <ul><li>Designing responsive pages</li><li>Creating interactive animations</li><li>Publishing using GitHub Pages</li></ul>
+     <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub</span></div>
+    </div>
+   </article>
+
+   <article class="exp reveal">
+    <div class="exp-card">
+     <div class="exp-top"><h3>Game Developer · RAGE ARENA</h3><span class="exp-type">GAME DEVELOPMENT</span></div>
+     <p>Experimenting with browser-based game development and interactive gameplay.</p>
+     <ul><li>Game interface design</li><li>Gameplay experiments</li><li>3D development exploration</li></ul>
+     <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">3D</span></div>
+    </div>
+   </article>
+
+  </div>
+  <div class="more-exp reveal">
+   <span class="green mono">MORE PROJECTS</span>
+   <p class="muted">Continuously learning, experimenting and building new things.</p>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">04 / PROJECTS</div>
+   <h2>Things I've <span class="green">built.</span></h2>
+   <p>A selection of projects and experiments from my development journey.</p>
+  </div>
+
+  <div class="project-filters reveal">
+   <button class="filter active" data-filter="all">All</button>
+   <button class="filter" data-filter="web">Web</button>
+   <button class="filter" data-filter="ai">AI</button>
+   <button class="filter" data-filter="game">Game</button>
+   <button class="filter" data-filter="other">Other</button>
+  </div>
+
+  <div class="projects-grid" id="projectsGrid">
+
+   <article class="project reveal" data-category="ai">
+    <div class="project-top"><span>AI PROJECT</span><span>2026</span></div>
+    <h3>SHAURYA AI</h3>
+    <p>A personal AI assistant experiment with a chat interface, Firebase authentication and conversation history.</p>
+    <div class="tags"><span class="tag">JavaScript</span><span class="tag">Firebase</span><span class="tag">AI</span></div>
+    <a href="https://sy-shaurya.github.io/SHAURYA-AI/" target="_blank">View Project ↗</a>
+   </article>
+
+   <article class="project reveal" data-category="web">
+    <div class="project-top"><span>WEB DEVELOPMENT</span><span>2026</span></div>
+    <h3>SHAURYA Portfolio</h3>
+    <p>A personal portfolio showcasing creative development, technology interests and projects.</p>
+    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    <a href="https://sy-shaurya.github.io/Shaurya-Portfolio-2/check" target="_blank">View Project ↗</a>
+   </article>
+
+   <article class="project reveal" data-category="game">
+    <div class="project-top"><span>GAME DEVELOPMENT</span><span>2026</span></div>
+    <h3>RAGE ARENA</h3>
+    <p>A browser-based fighting game experiment exploring game interfaces and interactive gameplay.</p>
+    <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">Game</span></div>
+    <a href="https://github.com/sy-shaurya" target="_blank">Explore ↗</a>
+   </article>
+
+   <article class="project reveal" data-category="other">
+    <div class="project-top"><span>GAMING</span><span>2026</span></div>
+    <h3>CritSMP</h3>
+    <p>A Minecraft server project focused on server identity, multiplayer experiences and community.</p>
+    <div class="tags"><span class="tag">Minecraft</span><span class="tag">Server</span><span class="tag">Community</span></div>
+    <a href="https://github.com/sy-shaurya" target="_blank">Explore ↗</a>
+   </article>
+
+  </div>
+  <div class="empty" id="empty">No projects in this category yet.</div>
+ </div>
+</section>
+
+<section id="github">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">05 / GITHUB</div>
+   <h2>Code & <span class="green">repositories.</span></h2>
+   <p>Explore my public projects and experiments.</p>
+  </div>
+  <div class="github-box reveal">
+   <div>
+    <div class="eyebrow">GITHUB PROFILE</div>
+    <h3>SHAURYA <span class="green">/ sy-shaurya</span></h3>
+    <p>Explore my code, experiments and open-source projects.</p>
+   </div>
+   <a class="btn btn-primary" href="https://github.com/sy-shaurya" target="_blank">Visit GitHub ↗</a>
+  </div>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">06 / REVIEWS</div>
+   <h2>What people <span class="green">say.</span></h2>
+   <p>Feedback and thoughts from people I've worked with.</p>
+  </div>
+  <div class="reviews-grid">
+   <article class="review reveal"><p>“Add a genuine testimonial here when you receive feedback from someone you've worked with.”</p><strong>Project collaborator</strong><small>COLLABORATION</small></article>
+   <article class="review reveal"><p>“Use this section to showcase real feedback about your projects and development work.”</p><strong>Community member</strong><small>COMMUNITY</small></article>
+   <article class="review reveal"><p>“Replace these sample reviews with real comments.”</p><strong>Project feedback</strong><small>DEVELOPMENT</small></article>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-heading reveal">
+   <div class="eyebrow">07 / CONTACT</div>
+   <h2>Have a project <span class="green">in mind?</span></h2>
+   <p>Have an idea, collaboration or project? Let's connect.</p>
+  </div>
+
+  <div class="contact-grid">
+   <div class="contact-info reveal">
+    <p>I'm always interested in learning about interesting projects and creative ideas.</p>
+    <a class="contact-link" href="https://github.com/sy-shaurya"><span>↗</span> GitHub</a>
+    <a class="contact-link" href="https://sy-shaurya.github.io/SHAURYA-AI/"><span>↗</span> SHAURYA AI</a>
+    <a class="contact-link" href="mailto:tomarshaurya47@gmail.com"><span>✉</span> tomarshaurya47@gmail.com</a>
+   </div>
+
+   <form class="form-box reveal" id="contactForm">
+    <div class="field">
+     <label>NAME</label>
+     <input id="name" placeholder="Your name" required>
+    </div>
+    <div class="field">
+     <label>EMAIL</label>
+     <input id="email" type="email" placeholder="you@example.com" required>
+    </div>
+    <div class="field">
+     <label>SUBJECT</label>
+     <input id="subject" placeholder="What is this about?" required>
+    </div>
+    <div class="field">
+     <label>MESSAGE</label>
+     <textarea id="message" placeholder="Tell me about your idea..." required></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Send message ↗</button>
+    <small class="muted" id="formStatus">Your email app will open with your message ready to send.</small>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div>
+   <a class="logo" href="#">SHAURYA<span>®</span></a>
+   <p>Creative Developer & Technology Enthusiast.</p>
+  </div>
+  <div class="footer-links">
+   <a href="#about">About</a>
+   <a href="#projects">Projects</a>
+   <a href="#github">GitHub</a>
+   <a href="#contact">Contact</a>
+  </div>
+  <p>© <span id="year"></span> SHAURYA. Built with curiosity.</p>
+ </div>
+</footer>
+
+<script>
+// Mobile navigation
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+ navLinks.classList.toggle('open');
+ menuBtn.textContent =
+  navLinks.classList.contains('open') ? '✕' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+ link.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuBtn.textContent = '☰';
+ });
+});
+
+// Scroll reveal animations
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting) {
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+ observer.observe(el);
+});
+
+// Animated statistics
+const counterObserver = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(!entry.isIntersecting) return;
+
+  const el = entry.target;
+  const target = Number(el.dataset.target);
+  let current = 0;
+  const step = Math.max(1,Math.ceil(target/35));
+
+  const timer = setInterval(() => {
+   current += step;
+   if(current >= target) {
+    current = target;
+    clearInterval(timer);
+   }
+   el.textContent = current + '+';
+  },35);
+
+  counterObserver.unobserve(el);
+ });
+},{threshold:.7});
+
+document.querySelectorAll('.counter').forEach(el => {
+ counterObserver.observe(el);
+});
+
+// Project filters
+const filters = document.querySelectorAll('.filter');
+const projects = document.querySelectorAll('.project');
+const empty = document.getElementById('empty');
+
+filters.forEach(button => {
+ button.addEventListener('click', () => {
+  filters.forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+
+  let visible = 0;
+
+  projects.forEach(project => {
+   const match =
+    button.dataset.filter === 'all' ||
+    project.dataset.category === button.dataset.filter;
+
+   project.style.display = match ? 'block' : 'none';
+   if(match) visible++;
+  });
+
+  empty.style.display = visible ? 'none' : 'block';
+ });
+});
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit',e => {
+ e.preventDefault();
+
+ const name = document.getElementById('name').value;
+ const email = document.getElementById('email').value;
+ const subject = document.getElementById('subject').value;
+ const message = document.getElementById('message').value;
+
+ const destination = 'tomarshaurya47@gmail.com';
+ const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+
+ const url = `mailto:${destination}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+ window.location.href = url;
+
+ document.getElementById('formStatus').textContent =
+  'Your email app should open with the message prepared.';
+});
+
+// Current year
+document.getElementById('year').textContent =
+ new Date().getFullYear();
+</script>
+
+</body>
+  </html>
+  
